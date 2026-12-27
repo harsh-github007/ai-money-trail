@@ -3,6 +3,9 @@ message: "Please cite the working paper and identify the dataset version used."
 type: generic
 title: "Who Pays for AI? Customer Demand, Capital Flows, and Financial Exposure Across Nine Firms"
 authors:
+  - family-names: "Raj"
+    given-names: "Harsh"
+    website: "https://github.com/harsh-github007"
   - name: "AI Money Trail Research Project"
 version: "1.0"
 date-released: "2026-12-27"

@@ -2,6 +2,8 @@
 
 **Customer demand, capital flows and financial exposure across nine firms**
 
+**[Harsh Raj](https://github.com/harsh-github007)** · Research Contributor, AI Money Trail Research Project
+
 [Read the paper (PDF)](paper/main.pdf) · [LaTeX manuscript](paper/main.tex) · [Data and methods](src/README.md) · [Source register](data/sources.csv) · [All 855 cases](results/rank_grid.csv)
 
 An investor can sell computing capacity to a company it helped fund. How much of its investment came back? Even when both dollar amounts are known, the answer depends on how the customer settled its bill. This project traces disclosed transactions, derives bounds for anonymous customers and uses a documented Enron prepay as a historical test of what would establish disguised borrowing.
