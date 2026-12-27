@@ -1,58 +1,34 @@
 # Who Pays for AI?
 
+**Customer demand, capital flows and financial exposure across nine firms**
+
 **[Harsh Raj](https://github.com/harsh-github007)** · Research Contributor, AI Money Trail Research Project
 
-[One-page illustrated guide](paper/quick-guide.pdf) · [Full paper](paper/main.pdf) · [Results for all nine companies](results/README.md) · [Download everything](https://github.com/harsh-github007/ai-money-trail/archive/refs/heads/main.zip)
+[Read the paper (PDF)](paper/main.pdf) · [Results and rankings](results/README.md) · [LaTeX manuscript](paper/main.tex) · [Data and methods](src/README.md) · [Source register](data/sources.csv) · [All 855 cases](results/rank_grid.csv) · [Download project](https://github.com/harsh-github007/ai-money-trail/archive/refs/heads/main.zip)
 
-**If a computer company gives an AI team money, and the team rents computers from that same company, how much of the original money came back?**
+This study examines customer demand, supplier financing and financial pressure across nine AI companies. It separates recognized revenue, cash settlements and capital transfers, derives bounds on sales to unnamed customers and compares the evidence with an Enron transaction that functioned as borrowing.
 
-## Imagine a game booth at your school fair
+**Independent working paper, version 1.2.** December 27, 2026. Evidence cutoff December 24, 2026. Typeset with IEEEtran. No IEEE review, acceptance or endorsement is claimed.
 
-A computer shop puts **&#36;6** into your booth. Kids buy **&#36;9** of tickets. You put all **&#36;15** in a jar. Then you pay the shop **&#36;8** to rent computers.
+## Findings
 
-| One &#36;8 receipt | From the shop's &#36;6 | From the kids' &#36;9 | Left in the jar |
-| --- | ---: | ---: | ---: |
-| Use ticket money first | &#36;0 | &#36;8 | &#36;7 |
-| Use the shop's money first | &#36;6 | &#36;2 | &#36;7 |
+| Measurement | Result | Evidence and interpretation |
+| --- | ---: | --- |
+| Named peer sales, Jul–Sep 2026 | ~&#36;10.07bn | [Microsoft](https://www.sec.gov/Archives/edgar/data/789019/000119312526436133/msft-20260930.htm) and [Cerebras](https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm) recognized these sales to OpenAI. Settlement dates and funding sources differ. |
+| Selected peer capital, 2026 through Dec 9 | ~&#36;104.00bn | [Identified deals](data/financing.csv) include &#36;103bn in equity and a &#36;1.004571bn loan. The additional &#36;30bn reported in the press is a separate sensitivity. |
+| Outside revenue at Anthropic, Jul–Sep | ~&#36;11.26bn minimum under one account per peer | The [concentration disclosure](https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm) yields ~&#36;5.56bn if 16 peer accounts are allowed instead. |
+| Bills credited against a customer loan | &#36;175.489m | [Cerebras](https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/cbrs-20260930.htm) reduced principal through September. Counting those bills again as cash would duplicate the advance. |
+| Outside-buyer records, Jul–Sep | £5,741,930.36 | [31 selected UK transactions](data/uk_payments.csv) include nine charges totaling £22,500.92 for the two model developers. The sample includes non-AI purchases. |
 
-Both stories fit the receipt. **Anywhere from &#36;0 to &#36;6 of the shop's money could have come back.** We know who got paid. We need more clues to know where the dollars came from.
+Sales, financing and payments cover different periods and can overlap. Adding them would double count some transactions. The evidence does not identify a network-wide percentage of recycled cash or establish fraud by any of the nine firms.
 
-Try changing the rent to **&#36;12**. The kids only paid &#36;9, so now at least &#36;3 must come from the shop. To play with the numbers, unzip the [project](https://github.com/harsh-github007/ai-money-trail/archive/refs/heads/main.zip) and open **ledger.html** in a browser. The puzzle and all four research views work offline.
+## What changes the ranking?
 
-## What happened with the nine companies?
+![Chart comparing ordered and equally split first-place counts for CoreWeave, Cerebras and OpenAI](results/leaders.svg)
 
-Some make chips. Some rent out powerful computers. Some build AI tools. They can help fund each other and sell each other real products. Someone outside the nine, such as a school buying an AI tool, is like a kid buying a ticket.
+Only **CoreWeave, Cerebras and OpenAI** rank first in any of the 855 specifications. The baseline weights funding pressure at 40%, customer or business concentration at 35% and margin risk at 25%. Anthropic and Amazon tie at 45 points. The [results table](results/README.md#financial-pressure) reports all nine scores. These scores measure relative exposure and do not estimate default probabilities. OpenAI lacks comparable cash-flow data. Its funding grade varies from zero to four in the grid. Each quarter-end balance stays fixed in the grid. Separate [stress runs](results/risk.csv) simulate delayed collections and CoreWeave's later financing.
 
-| Question | What the study found |
-| --- | --- |
-| Who bought from another group member? | Microsoft and Cerebras counted about **&#36;10.07 billion** in sales linked to OpenAI in July–September 2026. That is 2.28% of the &#36;442.63 billion in total sales we compared across six sellers. [See what remains unknown.](results/README.md#who-bought-what) |
-| What about customers outside the group? | For Anthropic, the lowest outside sales we can work out are **about &#36;11.26 billion** if each of the other eight companies has one customer account. Allow 16 accounts between them and that minimum drops to **&#36;5.56 billion**. [See the math.](results/README.md#how-can-we-count-customers-whose-names-are-secret) |
-| Who helped fund whom? | We found **about &#36;104 billion** in selected loans and investments between group members in 2026 through December 9. This covers a longer time and measures something different from sales. [See the deals.](data/financing.csv) |
-| Did money change hands twice? | OpenAI lent Cerebras money. Cerebras then did computer work that reduced its debt by **&#36;175.489 million** through September. Think of paying back a &#36;5 loan by washing a friend's bike. Your debt falls while the cash in your pocket stays the same. [See the calculation.](results/settlements.csv) |
-
-The public records leave many buyers unnamed. **We cannot calculate one percentage for how much money went in circles across all nine.** An unnamed buyer could be an ordinary shopper. The sales total includes ads, shopping and other products beyond AI.
-
-## Why compare this with Enron?
-
-Imagine you get &#36;10 today and promise to give back &#36;11 later. Writing “sale” on the envelope does not change how that deal works. In one Enron deal, several complicated promises canceled out. Enron got &#36;249.5 million up front and owed &#36;255.6 million six months later. That worked like a loan. [Read the SEC account.](https://www.sec.gov/enforcement-litigation/administrative-proceedings/34-48230)
-
-The lesson is to check what each side actually gave, received and promised. Renting a working computer provides something useful. The evidence in this study does **not** establish fraud by any of the nine companies.
-
-## Who could feel the most pressure?
-
-We asked three questions. Can the company cover its spending? Does it rely on a few buyers or one kind of business? Does it earn enough to cover the cost of running the business?
-
-**CoreWeave, Cerebras and OpenAI** scored highest in the starting case, in that order. They were also the only companies that ever took first place across 855 ways of scoring. The leader changes as we change the rules. Anthropic and Amazon tied at 45 in the starting case. A score of 45 does **not** mean a 45% chance of failing.
-
-[Read all nine scores and the reasons](results/README.md#how-did-each-company-score) · [Check all 855 cases](results/rank_grid.csv) · [See the grading rules](src/README.md#ranking-and-sensitivity)
-
-## Explore the research
-
-- **Read** the [paper](paper/main.pdf) or edit the [LaTeX manuscript](paper/main.tex). The last page is the [school fair puzzle](paper/quick-guide.pdf).
-- **Explore** the [interactive file](ledger.html). Download it and open it locally to try the puzzle, change the scores or check 31 UK purchases. The file uses its own copy of the data. Changes to CSVs do not update it.
-- **Check** the [source register](data/sources.csv), [results guide](results/README.md) and [calculation instructions](src/README.md).
-
-Independent working paper, version 1.1, December 27, 2026. Evidence cutoff December 24, 2026. Version 1.1 adds the school fair explanation and results guide. The numerical results are unchanged. The paper uses IEEE formatting and has not been reviewed or accepted by IEEE.
+[Read the exact grading rules](src/README.md#ranking-and-sensitivity) or download [the interactive ledger](ledger.html) and open the saved HTML file locally. The snapshot works offline and lets you change the assumptions. Source links require a connection. It does not re-read modified CSVs.
 
 ## Replicate the study
 
@@ -82,7 +58,6 @@ The compiled paper is included. For a fresh build, use Tectonic with IEEEtran, o
 ```sh
 cd paper
 tectonic main.tex
-tectonic quick-guide.tex
 ```
 
 The numerical tables in the manuscript are typeset snapshots. If you change the inputs, review them against the regenerated outputs before citing a different version.
