@@ -1,0 +1,8 @@
+measure,period,original_usd_m,comparison_usd_m,source_keys
+income_revision,1997,105,26,en01
+income_revision,1998,703,564,en01
+income_revision,1999,893,635,en01
+income_revision,2000,979,842,en01
+operating_cash_and_selected_prepay,1999-09-30,-43,337,en00 citi
+operating_cash_and_selected_prepay,2000-09-30,100,475,en00 citi
+advance_and_promised_repayment,2001-06-28,249.5,255.6,citi

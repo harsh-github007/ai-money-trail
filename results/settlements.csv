@@ -1,0 +1,16 @@
+seller,period,measure,amount_usd_m
+Anthropic,Q3,settlement_proxy_all_customers,15184
+Anthropic,Q3,operating_cash_less_property,2197
+Anthropic,9M,settlement_proxy_all_customers,27868
+Anthropic,9M,operating_cash_less_property,5644
+Cerebras,Q3,settlement_proxy_all_customers,166.483
+Cerebras,Q3,operating_cash_less_property,-838.592
+Cerebras,9M,settlement_proxy_all_customers,528.027
+Cerebras,9M,operating_cash_less_property,-1434.953
+Anthropic,9M,settlement_proxy_gross_ar_crosscheck,27867
+Anthropic,Q3,marketplace_revenue_proxy,6809.2
+Cerebras,Q3,noncash_loan_offsets,89.162
+Cerebras,9M,noncash_loan_offsets,175.489
+Cerebras,9M,closing_principal,829.082
+Cerebras,9M,cash_flow_deferral_crosscheck,288.047
+Microsoft,Q3,if_only_billings_and_cash_change_OpenAI_AR,8800

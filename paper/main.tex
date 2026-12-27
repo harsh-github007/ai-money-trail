@@ -1,0 +1,439 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tikz,fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{}}
+\definecolor{ink}{HTML}{153853}
+\definecolor{teal}{HTML}{087468}
+\definecolor{rust}{HTML}{AA4B2A}
+\definecolor{mist}{HTML}{DDE7E9}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,pdftitle={Who Pays for AI? Customer Demand and Financing Risk Across Nine Firms},pdfauthor={AI Money Trail research project}]{hyperref}
+\pagestyle{plain}
+\setlength{\emergencystretch}{1.1em}
+\newcommand{\bn}{\,\mathrm{bn}}
+\newcommand{\mb}{\,\mathrm{m}}
+\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\newcommand{\na}{\textemdash}
+\newcommand{\g}{\mathcal{G}}
+\newcommand{\tabnote}[1]{\par\smallskip\begin{minipage}{.98\linewidth}\footnotesize #1\end{minipage}}
+\begin{document}
+\title{Who Pays for AI?\\Customer Demand, Capital Flows, and Financial\\Exposure Across Nine Firms}
+\author{\IEEEauthorblockN{AI Money Trail Research Project}
+\IEEEauthorblockA{Independent working paper $\cdot$ December 27, 2026 $\cdot$ Version 1.0\\
+\href{https://github.com/harsh-github007/ai-money-trail}{github.com/harsh-github007/ai-money-trail}}}
+\maketitle
+\begin{abstract}
+A cloud provider may invest in a model developer, sell it computing capacity and collect its customers' payments. Treating all three relationships as recycled revenue conflates ownership, service delivery and payment processing. We study nine firms using public financial statements, regulatory correspondence and buyer records. For six sellers reporting the same September 2026 quarter, two named OpenAI relationships account for approximately \$10.07 billion of \$442.63 billion of gross sales. A separate ledger identifies about \$104.00 billion of selected within-group equity and lending transactions in 2026. We derive a sharp lower bound on outside revenue when firms disclose only the share of their largest buyers. If each peer is one customer, Anthropic's disclosures imply approximately \$11.26 billion of outside quarterly sales. Allowing 16 peer accounts lowers this to \$5.56 billion. A customer loan at Cerebras provides direct evidence of noncash settlement. An Enron prepay illustrates the stronger evidence needed to infer disguised borrowing. Across 855 stress specifications, only CoreWeave, Cerebras and OpenAI ever rank first. The order depends on liquidity, weights and tie handling. Public records support estimates of exposure but do not identify a network-wide fraction of cash recycled.
+\end{abstract}
+\begin{IEEEkeywords}
+AI infrastructure, customer concentration, partial identification, vendor financing, cash flow, financial networks
+\end{IEEEkeywords}
+
+\section{Introduction}
+If a software developer raises \$100 from a cloud vendor and subsequently buys \$80 of computing from the same vendor, how many of the investor's dollars came back? A contract can establish a purchase obligation. An income statement can establish that the vendor earned revenue. Even a payment record leaves open which source funded it if the buyer had other cash. These distinctions matter when evaluating the sustainability of investment in artificial intelligence (AI).
+
+The Federal Trade Commission documented agreements in which AI developers had to spend substantial amounts with investing cloud providers \cite{ftc}. Frost \emph{et al.} report that 16.1\% of AI-to-AI investment deals by count and 46.4\% by value over 2021--2025 involved commercial ties \cite{bis137}. The denominator in that result is investment activity. It cannot answer how much revenue would survive the withdrawal of supplier financing. In a wider universe of 81 listed companies and associated financing vehicles, Lewrick \emph{et al.} put funded debt near \$1.5 trillion by mid-2026 \cite{bis143}. Debt outstanding is a stock measured on a date. Sales, capital raised and debt payments are flows over intervals.
+
+We ask three questions. How much revenue can be assigned to customers outside nine corporate groups? Where does a transaction reveal a direct link between financing and settlement? Which firms would be most exposed if orders or customer payments slowed and capital markets tightened? We allow a different level of identification for each answer.
+
+\subsection{Contributions and scope}
+First, we separate identified transactions, conditional bounds and unclassified balances. The method follows the partial identification approach of Manski \cite{manski}. We give a construction showing when the concentration bound cannot be improved without new information. Second, we reconcile one secured customer loan through a noncash billing schedule and test a separate collections estimate against gross receivables. Third, we disclose every threshold in an ordinal risk index, prove its central rank reversal and enumerate the effect of missing information and ties.
+
+The results concern the ability of each company to absorb pressure. A central supplier can have a large influence on others while remaining highly profitable. Models of financial networks explain why both shock size and the structure of obligations matter \cite{netz}. A causal contagion model would need contractual maturities, recoveries and bilateral exposures that are unavailable here. We therefore report conditional stress calculations without assigning probabilities to the shocks.
+
+\section{The historical test from Enron}
+\subsection{Cancel the contractual legs first}
+In its settled Citigroup proceeding, the U.S. Securities and Exchange Commission (SEC) described transactions in which nominal commodity trades changed the presentation of financing. Citigroup settled without admitting or denying substantive findings \cite{citi}. The June 2001 example allows a precise test. Let $X$ denote the common index-linked amount payable at maturity. Enron owed $X$ to Delta, Delta owed $X$ to Citigroup and Citigroup owed $X$ to Enron. Each party's signed exposure to the index canceled.
+
+Enron received \$249.5 million up front and faced a net fixed obligation of \$255.6 million after six months. Its contractual cash flows in millions and the implied simple annual rate excluding fees were
+\begin{align}
+(C_0,C_{1/2})&=(249.5,\ X-X-255.6),\\
+r_{\mathrm{simple}}&=2(255.6/249.5-1)=4.89\%.
+\end{align}
+The repayment amount describes a promise. It does not establish collection after bankruptcy. The canceled exposure and remaining fixed payment give the financing interpretation its force. A supplier taking equity and delivering usable computing normally retains equity risk while the customer consumes a service. Common counterparties alone cannot replicate the cash-flow proof above.
+
+\subsection{Operating cash and reported profit}
+The Senate's prepay schedule lists \$8.6453 billion of transaction amounts and \$4.1857 billion outstanding at bankruptcy \cite{senate}. The distinction between cumulative transactions and remaining balances also applies to modern advance payments. To isolate the effect on Enron's cash presentation, let $O_t$ be original net operating cash and $A_t$ the selected prepay in that interval. Holding every other item fixed yields $O_t^{*}=O_t-A_t$.
+
+\begin{table}[!t]
+\centering\caption{Enron operating cash in the original filing, USD millions}
+\label{tab:enron}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Nine months to September & $O_t$ & $A_t$ & $O_t^{*}$\\\midrule
+1999 & $-43$ &337& $-380$\\
+2000 &100&475& $-375$\\\bottomrule
+\end{tabular}
+\tabnote{The prepay amounts come from the SEC order \cite{citi}. Enron's filing identifies the cumulative cash-flow periods \cite{en00}. The counterfactual removes only those selected amounts.}
+\end{table}
+
+Table~\ref{tab:enron} uses the nine-month cash-flow statement, even though the transaction descriptions refer to third quarters. The apparent year-over-year improvement of \$143 million shrinks to \$5 million in this exercise. The prepay adjustment reverses the sign in 2000. It is neither a complete audited restatement nor a recovery estimate.
+
+Separately, the November 8, 2001 filing estimated a \$591 million reduction in 1997--2000 profit \cite{en8}. The November 19 filing revised that estimate \cite{en01}. The original annual net incomes of \$105, \$703, \$893 and \$979 million became estimated amounts of \$26, \$564, \$635 and \$842 million, respectively.
+The revision reduced the four-year estimate by $613/2680=22.87\%$. The special committee's investigation describes arrangements that kept significant entities outside consolidation \cite{power}. Profit revisions are separate from the operating cash adjustments above. A modern analogue would require evidence about control, loss absorption or side agreements that defeat the reported economics.
+
+\section{Sample, measurement and provenance}
+\subsection{A fixed group with two reporting windows}
+We define $\g$ as Microsoft, Amazon, Alphabet, Anthropic, Cerebras, CoreWeave, OpenAI, NVIDIA and Oracle. Controlled subsidiaries inherit their parent's group. The purposive sample includes chip suppliers, cloud operators and model developers. An outside firm can have a minority investor inside $\g$. A customer that purchases for resale also qualifies as a direct buyer. Independent end use is a stricter concept.
+
+The data cutoff is December 24, 2026. We use July--September for the six-company common window. Microsoft, Amazon and Alphabet report consolidated results \cite{ms,az,gq,go}. For Anthropic and Cerebras we subtract cumulative first-half cash flows from nine-month amounts \cite{ant,anth,cb,cbh}. CoreWeave's quarterly earnings exhibit supplies standalone cash flows \cite{cw,cwpr}. We use these six sellers for the direct matching exercise even if the buyer lacks comparable financials.
+
+A second window compares the latest available quarters. NVIDIA ends on October 25 and Oracle on November 30 \cite{nv,nvpr,nvextra,or,ors}. OpenAI's September sales and adjusted operating loss come from an executive interview and press reporting \cite{friar,oa3}. We flag these separately. We never annualize those estimates to fill missing cash data. Table~\ref{tab:base} retains the reporting dates. We avoid adding the staggered quarters into one contemporary sales total.
+
+\begin{table*}[!t]
+\centering\caption{Companywide financial inputs and exposed sales, USD billions, three months ended in 2026}
+\label{tab:base}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}llrrrrrrl@{}}\toprule
+Seller & End & Revenue & Op. income & Op. cash & Purchases & Liquid assets & Exposed & Exposure definition\\\midrule
+Alphabet & Sep 30 &127.577&40.576&42.290&51.355&265.098&30.709&Google Cloud\\
+Amazon & Sep 30 &201.944&28.076&42.422&77.259&114.226&45.984&AWS\\
+Anthropic & Sep 30 &16.956&$-0.567$&2.640&0.443&131.845&16.956&Whole firm\\
+Cerebras & Sep 30 &0.211&$-0.224$&$-0.341$&0.497&7.361&0.211&Whole firm\\
+CoreWeave & Sep 30 &3.661&0.207&1.975&9.441&4.184&3.661&Whole firm\\
+Microsoft & Sep 30 &92.279&45.915&58.000&39.367&64.509&33.165&Azure\\
+OpenAI & Sep 30 &$\sim 10.000$&\na&\na&\na&\na&10.000&Whole firm, estimated\\
+NVIDIA & Oct 25 &115.844&77.520&48.253&4.422&97.731&107.600&Data Center\\
+Oracle & Nov 30 &22.089&7.430&6.407&30.825&34.738&10.037&Cloud infrastructure\\\bottomrule
+\end{tabular}
+\tabnote{Purchases are gross cash outlays for property and equipment. NVIDIA includes intangible assets and CoreWeave includes capitalized internal software. Liquid assets are quarter-end cash, cash equivalents and short-term investments or marketable securities. A dash denotes unavailable data. Exposure definitions are analyst-selected business lines. They do not estimate internal sales. Sources are linked in the text and in \emph{data/sources.csv}.}
+\end{table*}
+
+\subsection{Three ledgers and a residual}
+Let $R_{ij}$ be revenue recognized by seller $i$ on transactions with buyer $j$ over a fixed interval. Let $P_{ji}$ be customer cash sent from $j$ to $i$, and let $K_{ji}$ be funding from $j$ to $i$. Columns of the funding ledger distinguish debt and equity. We record a guarantee ceiling or minimum purchase schedule separately until exercise or performance is observed. Revenue follows delivery, customer cash follows settlement and capital follows funding. Their units can coincide while their dates and economic content differ.
+
+For each seller we identify peer sales $I_i$, outside sales $E_i$ and unassigned revenue $U_i$. All three quantities are nonnegative in this analysis. If a seller reports a net refund or reversal for a buyer, that buyer requires a separate signed adjustment before the following logic applies. Define
+\begin{align}
+S_i&=I_i+E_i+U_i,\\
+S^{\rm out}_i&=E_i+z_i,\qquad 0\le z_i\le U_i,\\
+S^{\rm peer}_i&=I_i+U_i-z_i .
+\end{align}
+An additional bound tightens the feasible set for $z_i$. It does not create another sale. The sum $\sum_i S_i$ can count a chip, a computing service running on the chip and an application sold to a user. It measures gross seller activity, which exceeds final demand when intermediate sales are present.
+
+We prioritize contemporaneous named disclosures, then calculations using reported shares, then explicitly labeled scenarios. We record a deal only once when several parties describe it. We omit secondary share sales, unexercised facilities and mark-to-market changes from issuer financing totals. A name shared by two reports is insufficient to match a payment if period, direction or instrument differs.
+
+\section{Partial identification of outside demand}
+\subsection{A sharp concentration bound}
+Suppose individual revenue shares satisfy $p_1\ge\cdots\ge p_N\ge0$ and $\sum p_j=1$. A firm reports only the top-$k$ share $t=\sum_{j=1}^{k}p_j$. Assume at most $m$ accounting customers belong to other members of $\g$, where $m\ge k$. This is an assumption on parent aggregation. It need not hold if several subsidiaries buy independently.
+
+\emph{Proposition 1.} Given only $t,k,m$ and an unrestricted number of outside customers, the following minimum outside revenue is sharp for $t>0$:
+\begin{equation}
+ B(S,t,k,m)= S\max\{0,1-mt/k\}.
+ \label{eq:bound}
+\end{equation}
+
+\emph{Proof.} The largest possible sum of any $m$ shares is the sum of the $m$ largest, padding missing accounts with zeros. Every rank after $k$ has share at most $p_k\le t/k$. Hence peer share is at most $\min\{1,t+(m-k)t/k\}$. For attainability, assign $t/k$ to each of the first $k$ peers. Fill up to $m-k$ further peers with at most $t/k$ each until the remainder is exhausted or all $m$ accounts are used. Any remaining mass can be divided among sufficiently many outside customers at no more than $t/k$ each. This preserves the reported top-$k$ sum. At the other extreme all buyers can be outside if no peer sales are otherwise known. \hfill\rule{4pt}{4pt}
+
+When $t$ is rounded within $[t_-,t_+]$, use $t_+$ for the most conservative floor. In the positive region, adding one peer account reduces the floor by $St/k$. The loss of information per extra account can therefore be priced in dollars. A feasible construction is not evidence that the actual customer list has that structure.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[x=.34cm,y=.043cm,font=\footnotesize]
+\foreach \p in {0,20,40,60,80}{
+ \draw[mist] (5,\p)--(24,\p);
+ \node[anchor=east] at (4.7,\p){\p\%};}
+\foreach \n in {5,8,12,16,20,24}{\node[anchor=north] at (\n,-1.2){\n};}
+\draw[ink] (5,80)--(5,0)--(24,0);
+\draw[teal,line width=1.1pt] (5,79)--(23.80952,0)--(24,0);
+\draw[rust,line width=1pt,dashed] (5,75)--(20,0)--(24,0);
+\foreach \n in {8,12,16}{
+ \fill[teal] (\n,{100-4.2*\n}) circle(1.8pt);
+ \fill[rust] (\n,{100-5*\n}) circle(1.8pt);}
+\node[teal,anchor=west] at (14,72){Jul--Sep};
+\node[rust,anchor=west] at (14,61){Jan--Sep};
+\draw[teal,thick] (12,72)--(14,72);
+\draw[rust,thick,dashed] (12,61)--(14,61);
+\node at (14.5,-15){Maximum number of peer accounts};
+\end{tikzpicture}
+\caption{Minimum outside share of Anthropic revenue as affiliates split into additional customer accounts. Lines interpolate integer cases. A zero floor means the concentration disclosure alone is uninformative.}
+\label{fig:bound}
+\end{figure}
+
+\subsection{Application to Anthropic}
+Anthropic reports that approximately 79\% of revenue came from buyers outside the top five in July--September and that the top five generated approximately 25\% in January--September \cite{ant}. With $m=8$, the quarterly peer ceiling is $8(0.21)/5=0.336$. The implied outside floor is $16.956(0.664)=11.258784$ billion dollars. One additional peer account reduces it by about \$712 million. The nine-month calculation uses its own concentration disclosure and yields $33.242(0.60)=19.9452$ billion.
+
+\begin{table}[!t]
+\centering\caption{Anthropic outside revenue floors, USD billions}
+\label{tab:floor}
+\begin{tabular}{@{}crrrr@{}}\toprule
+ &\multicolumn{2}{c}{Jul--Sep} & \multicolumn{2}{c}{Jan--Sep}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$m$ & $t=21\%$ & $21.5\%$ & $t=25\%$ & $25.5\%$\\\midrule
+8 &11.259&11.123&19.945&19.679\\
+12 &8.410&8.207&13.297&12.898\\
+16 &5.562&5.290&6.648&6.117\\\bottomrule
+\end{tabular}
+\tabnote{The extra half point is a rounding stress. Approximate reported shares need not be accurate to this tolerance.}
+\end{table}
+
+Table~\ref{tab:floor} and Fig.~\ref{fig:bound} isolate two sources of uncertainty. A half-point change in the quarterly top-five share at $m=8$ costs \$136 million of outside attribution. Increasing $m$ from eight to sixteen costs \$5.697 billion. The reporting unit matters far more here than the last digit of the concentration measure.
+
+\subsection{Why supplier-funded settlement is a different problem}
+\emph{Proposition 2.} Let $T$ be a fungible pool of cash available before a group of payments, with $K$ from a specified investor. A supplier receives $P$ from this pool, with $K,P\in[0,T]$. Absent tracing restrictions, the feasible amount $X$ of investor money allocated to that supplier is
+\begin{equation}
+  \max(0,K+P-T)\le X\le\min(K,P).
+  \label{eq:overlap}
+\end{equation}
+\emph{Proof.} The four entries of a two-by-two allocation table are $X$, $K-X$, $P-X$ and $T-K-P+X$. Their nonnegativity gives exactly these inequalities. Every $X$ in the interval constructs a feasible table. \hfill\rule{4pt}{4pt}
+
+For a hypothetical pool of 150 units containing 60 from an investor, a payment of 80 to that investor as vendor can contain anywhere from zero to 60 units of its own capital. The same payment admits both allocations. Time-stamped balances, restrictions on use and invoice offsets can narrow the interval. The vendor's gross revenue cannot replace $P$. We do not apply this example to real companies without observing their cash pools.
+
+\section{Results on customer origin}
+\subsection{Matching the same calendar quarter}
+Microsoft reports \$10.0 billion of commercial revenue from OpenAI, including revenue sharing \cite{ms}. Cerebras reports \$72.4 million from its OpenAI arrangement, net of \$3.2 million of customer warrant amortization \cite{cb}. The two relationships total \$10.0724 billion using displayed values, or 2.28\% of the six sellers' \$442.627809 billion. This is a subtotal for named relationships. It cannot estimate total trade among all nine firms. Assuming rounding to the nearest unit shown, its underlying value could fall between \$10.02235 and \$10.12245 billion. Additional decimal places below permit replication of arithmetic and do not imply transaction-level precision.
+
+At Cerebras, Mohamed bin Zayed University of Artificial Intelligence and G42 accounted for 38\% and 7\% of quarterly sales. Their combined share implies approximately \$94.864 million outside, with roughly \$43.545 million unassigned. Rounding each percentage separately gives a nominal outside range of \$92.756--96.972 million. The buyers are related to each other. Microsoft's announced minority stake in G42 further illustrates why an outside buyer need not be independent of all peer capital \cite{g42}.
+
+The unassigned six-seller total of \$432.461 billion contains ordinary third-party retail, advertising and software demand. We do not infer that this residual is suspect. A deliberately stringent name-matching rule discards much information about product categories. Nor do we remove Microsoft revenue from OpenAI's own estimated revenue. They record different sales at different stages of production.
+
+CoreWeave reports 24\% for Customer A in the quarter and 67\% in the prior-year comparison \cite{cw}. Its prior filing names Microsoft as the 67\% customer \cite{cwo}. If A is still Microsoft, peer purchases increase by $0.24(3.661)=0.87864$ billion and the subtotal becomes \$10.95104 billion. This plausible match remains a sensitivity. The unnamed 30\% buyer is not attributed.
+
+\subsection{An AI-focused seller subset}
+To reduce dilution by diversified companies, consider sales of Anthropic, OpenAI, CoreWeave and Cerebras alone. All nine remain within the buyer boundary. Write $c$ for an assumed outside consumer share of OpenAI sales. The only directly assigned outside amounts in this subset come from Cerebras. The outside share credited by the model is
+\begin{equation}
+  b(m,c) = \frac{0.09486405+B(16.956,0.21,5,m)+10c}
+  {30.827809}.
+  \label{eq:subset}
+\end{equation}
+Setting $c=0$ credits no external OpenAI sales. It does not assert that every OpenAI customer belongs to the group. In November, OpenAI's CFO described a then-current mix close to 50\% enterprise and 50\% consumer revenue \cite{friar}. The case $c=0.5$ carries that statement back to the full quarter and presumes consumers pay independently. A corporate reimbursement or change in the mix would weaken that inference.
+
+\begin{table}[!t]
+\centering\caption{Outside sales credited to four AI specialists}
+\label{tab:special}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Case & Outside & Peer & Unassigned & Outside share\\\midrule
+Named only &0.095&0.072&30.661&0.31\%\\
+$m=8,\ c=0$ &11.354&0.072&19.402&36.83\%\\
+$m=8,\ c=0.5$ &16.354&0.072&14.402&53.05\%\\
+$m=12,\ c=0.5$ &13.505&0.072&17.250&43.81\%\\
+$m=16,\ c=0.5$ &10.656&0.072&20.171&34.57\%\\\bottomrule
+\end{tabular}
+\tabnote{USD billions except percentages. Each row allocates the same \$30.828 billion. The known peer amount is OpenAI revenue recognized by Cerebras. Other peer purchases may be present in the residual.}
+\end{table}
+
+Two assumptions determine whether the credited share crosses one-half. At $m=8$, the required $c$ is about 40.6\%. At $m=12$ it is 69.1\%. Consequently, an assertion that a majority of spending is externally financed cannot be sustained on the basis of the 50\% consumer description alone. A repeat customer can also be a venture-backed enterprise relying on new financing.
+
+\subsection{A collecting platform need not be the buyer}
+In written correspondence with the SEC, Anthropic said that through June one cloud provider made significant purchases as a customer but supplied little compute. Two providers supplying most of its compute contributed immaterial revenue as customers. Identities and amounts were redacted \cite{aletter}. The disclosure weakens a simple reciprocal-purchase interpretation for that period. We cannot extend it to all later transactions.
+
+Cloud service providers also bill customers and remit proceeds after fees. Multiplying nine-month and first-half sales by their respective marketplace shares and taking the difference gives
+\begin{equation}
+  0.44(33.242)-0.48(16.286)=6.8092\bn .
+\end{equation}
+Rounding of the two shares by half a percentage point can move this estimate by up to $0.005(33.242+16.286)$, or about \$248 million. This channel overlaps the outside and peer classifications. Adding it to the outside floor would double count an unknown portion. Likewise, NVIDIA attributes \$42.945 billion of October-quarter sales to direct customers headquartered outside the United States \cite{nvextra}. Original equipment manufacturers can deliver those systems to domestic cloud companies. Headquarters location does not determine end use.
+
+\subsection{External evidence from paying organizations}
+We checked 31 distinct transaction references from three United Kingdom buyers. Oak National Academy reported 28 selected procurement-card purchases totaling \pounds74,145.88 over July--September \cite{jul,aug,sep}. Three ChatGPT charges totaled \pounds8,095.35. Six Anthropic charges totaled \pounds14,405.57. Both suppliers appear in each month. Two \pounds630 amounts on July 1 have separate reference numbers. National Highways disclosed purchases from Microsoft and Oracle, and the Department for Work and Pensions reported an AWS hosting payment \cite{dft,dwp}. Together the 31 selected entries total \pounds5,741,930.36.
+
+The sample establishes paid usage outside the nine. It was selected for identifiable names and published references. It mixes software, advertising, support and hosting. It cannot be expanded to total AI sales or matched directly to net vendor proceeds. We leave amounts in sterling. Ramp independently reports that 43.8\% of businesses in its September panel paid Anthropic and 40.6\% paid OpenAI \cite{ramp}. These overlapping frequencies cannot apportion dollar volumes.
+
+Two other buyers report utilization against AWS commitments. Pinterest's remaining amount fell from \$3,927.9 million to \$3,692.9 million \cite{pins2,pins3}. Amplitude's cumulative use rose from \$59.1 million to \$78.2 million \cite{amp2,amp3}. Together these differences identify \$254.1 million of implied use. Neither company specifies an AI share or a matching vendor cash date. We do not add this amount to the named seller ledger.
+
+\section{From recorded revenue to settlement}
+\subsection{An accounting bridge with explicit omissions}
+Let $A$ denote gross trade receivables, $D$ deferred revenue, $W$ write-offs and $S$ recognized sales. In a simplified system every sale is billed, prepaid or paid immediately. The implied gross customer settlement is
+\begin{equation}
+ \widehat P=S-\Delta A+\Delta D-W.
+ \label{eq:bridge}
+\end{equation}
+This follows by adding changes in advance billings to sales, then deducting growth in unsettled claims and amounts written off. If signed cash-flow adjustments already remove noncash movements, use those adjustments directly rather than deducting write-offs twice. Let $\epsilon$ collect contract asset changes, acquisitions, foreign exchange, unbilled balances, payment processing fees and noncash netting. Actual net deposits are $\widehat P+\epsilon$. We have no empirical distribution for $\epsilon$.
+
+For Microsoft, OpenAI receivables grew from \$6.0 billion to \$7.2 billion. If revenue equaled billings and only payment changed the balance, settlements would be $10.0+6.0-7.2=8.8$ billion \cite{ms}. Those assumptions are unverified. Microsoft revenue sharing further limits comparisons to pure infrastructure fees.
+
+\begin{table}[!t]
+\centering\caption{Anthropic collections reconciliation, USD billions}
+\label{tab:bridge}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Entry & Jan--Jun & Jul--Sep & Jan--Sep\\\midrule
+Revenue &16.286&16.956&33.242\\
+Receivables adjustment &$-4.982$&$-2.094$&$-7.076$\\
+Deferral adjustment &1.380&0.322&1.702\\\midrule
+Implied gross settlement &12.684&15.184&27.868\\
+Net operating cash &3.929&2.640&6.569\\\bottomrule
+\end{tabular}
+\tabnote{September-quarter adjustments are differences of cumulative values from the two filings \cite{ant,anth}. Net operating cash also reflects payments to employees, vendors and other parties.}
+\end{table}
+
+At Anthropic, gross receivables rose from $0.909+0.017=0.926$ to $7.892+0.109=8.001$ billion after restoring allowances. Substituting these amounts and \$2 million of write-offs in (\ref{eq:bridge}) gives \$27.867 billion, within \$1 million of the cash-flow method in Table~\ref{tab:bridge}. This agreement checks transcription and classification. It does not validate the unknown payment origins.
+
+For a deliberately conservative exercise, charge all ending gross receivables, recognized opening deferrals $D_0^{\rm used}$ and write-offs against the outside revenue floor. If every unpaid amount is in receivables and all remaining transactions settle in cash, then outside settlements for current sales before fees are at least
+\begin{equation}
+ \pos{B-A_{\rm end}-D_0^{\rm used}-W}.
+\end{equation}
+Using $19.9452-8.001-0.236-0.002$ leaves \$11.7062 billion over nine months. At 12 accounts the estimate falls to \$5.0578 billion. At 16 accounts it reaches zero. Unobserved netting or additional unbilled claims invalidate a literal bank-deposit floor. Multiplying gross settlements by the outside sales share would instead impose equal payment behavior by insiders and outsiders.
+
+\subsection{A customer loan that settles through service}
+OpenAI advanced \$1,004.571 million of secured principal to Cerebras in January. Let $L_t$ be the loan balance, $H_t$ the amount of permitted service billings credited against it and $Q_t$ cash repayments. With no additional principal advances,
+\begin{align}
+ L_t&=L_0-H_t-Q_t,\\
+ L_{\rm Sep}&=1{,}004.571-175.489-0=829.082.
+\end{align}
+Cerebras applied \$86.327 million through June. The September-quarter difference was \$89.162 million. The company recognized \$72.4 million of OpenAI revenue that quarter. Warrant adjustments and the timing of service performance explain why billing credits and revenue need not coincide \cite{cb,cbh}. The credit retired debt and did not deliver a second cash inflow.
+
+A further reconciliation tests whether principal reductions have already been removed from the cash-flow statement. In millions, the change in deferred liabilities less service offsets and noncash financing interest is
+\begin{equation}
+ 687.602-166.896-175.489-57.170=288.047.
+\end{equation}
+This equals the nine-month deferred revenue cash-flow adjustment. A second deduction of the same offsets would be erroneous. Across all Cerebras buyers, adding back \$36.424 million of noncash customer warrant amortization to quarterly sales and including signed receivable, deferred and deposit movements gives
+\begin{align}
+\widehat P_{\rm CB}&=210.809+36.424-108.400 \nonumber\\
+ &\quad+161.607-133.957=166.483\mb .
+\end{align}
+The customer percentages cannot tell us who generated those settlements. Here the loan schedule, rather than a similarity in reported totals, provides the most direct evidence of a financial link.
+
+
+\section{Who financed the buyers?}
+\subsection{Completed financing and future commitments}
+Table~\ref{tab:capital} traces selected principal and equity purchases. Amazon's \$50 billion OpenAI investment comprised \$15.0 billion, \$13.7 billion and \$21.3 billion in successive quarters \cite{az}. The same filing describes an eight-year \$100 billion expansion of an existing \$38 billion AWS commitment. Subtracting the investment from the purchase agreement would offset an equity asset against services spanning years. Equation~(\ref{eq:overlap}) explains why even equal completed cash amounts could leave the recycling share unidentified.
+
+\begin{table}[!t]
+\centering\caption{Selected 2026 peer capital through December 9}
+\label{tab:capital}
+\begin{tabular}{@{}lllr@{}}\toprule
+Source & Recipient & Instrument & USD bn\\\midrule
+Amazon &OpenAI &Equity&50.000\\
+Amazon &Anthropic &Equity&10.000\\
+Alphabet &Anthropic &Equity&30.000\\
+NVIDIA &Anthropic &Equity&10.000\\
+Microsoft &Anthropic &Equity&1.000\\
+NVIDIA &CoreWeave &Equity&2.000\\\midrule
+\multicolumn{3}{l}{Selected equity subtotal}&103.000\\
+OpenAI &Cerebras &Secured loan&1.005\\\midrule
+\multicolumn{3}{l}{Selected funded amount at inception}&104.005\\\bottomrule
+\end{tabular}
+\tabnote{The loan is rounded from \$1.004571 billion. Exact nominal total \$104.004571 billion. Columns capture gross transfers at different dates. Primary sources include the transaction notes and closing filings \cite{az,ant,anti,cw,cb}.}
+\end{table}
+
+Of Anthropic's \$26 billion private placement on November 20, Google and NVIDIA each bought \$10 billion and Microsoft bought \$1 billion. The remaining \$5 billion came from AMD, Broadcom, Micron and TSMC Partners \cite{ant,anti}. The separate public offering included 1,103,351,354 newly issued shares at \$83, or approximately \$91.58 billion gross. We do not assign the public book to either side. Existing shareholders' sales did not fund the company.
+
+OpenAI announced a \$30 billion NVIDIA commitment \cite{oa}. The Information subsequently reported full funding \cite{npaid}. Including that secondary account increases selected peer financing to approximately \$134.005 billion. We keep it separate because the degree of confirmation differs. Microsoft's cumulative funded OpenAI commitment increased from \$11.7 billion at December 2025 to \$12.0 billion in September \cite{msdec,ms}. We exclude that rounded change from gross purchases because the exact terms of settlement are unresolved.
+
+Selected capital from outside the group totals \$39 billion. This includes the \$5 billion placement component, SoftBank's \$30 billion in completed OpenAI tranches \cite{sb}, and about \$4 billion of gross securities purchases by Jane Street in CoreWeave's April and December deals \cite{janest,cwd,cwf2}. Jane Street also committed to buy about \$6 billion in services \cite{janesales}. Customer-investor overlap can extend beyond the sample. Dividing selected peer capital by selected total capital would be sensitive to omitted investors and would not measure customer demand.
+
+\subsection{Commitments and contingent loss}
+Anthropic's minimum commitments of approximately \$121.3 billion with Google, \$110 billion with Amazon and \$47.2 billion with Microsoft total \$278.5 billion across terms extending to 2033--2036 \cite{ant}. These obligations include agreements already under way and cannot all be treated as cash due today. Anthropic expected about \$70.7 billion of aggregate contractual payments in the following twelve months across suppliers. Its September liquid balance was \$131.845 billion before the November transactions.
+
+NVIDIA invested in CoreWeave and separately agreed to buy eligible residual computing capacity under an order with an initial value of \$6.3 billion \cite{cwn8}. A different contract covers an OpenAI affiliate's Ohio leases. NVIDIA's disclosed maxima for Ohio, other cloud support, and power and systems were \$105 billion, \$3.5 billion and \$9.5 billion. Total maximum support was \$118 billion, with no guarantee payments to the disclosure date \cite{nv}. Phase commencement, remedies and reimbursement rights matter. The ceiling cannot be booked as a realized loss. Exposure can nevertheless rise when a weak customer both cuts orders and loses the ability to reimburse the supplier.
+
+\section{A transparent financial pressure index}
+\subsection{Definition}
+We measure exposure to a roughly one-year slowdown using quarter-end observations. This is an ordinal screen. It does not forecast twelve-month cash flows, contract defaults or security returns. The score deliberately uses broad business exposures because identified peer sales alone are too sparse. Let $C_i$ denote operating cash, $J_i$ gross property purchases, $L_i$ unrestricted cash and marketable holdings, $V_i$ the selected exposed sales in Table~\ref{tab:base}, and $Y_i$ operating income. Define
+\begin{align}
+ G_i&= C_i-J_i,& q_i&=\pos{-G_i}/L_i,\\
+ v_i&=V_i/S_i,& h_i&=Y_i/S_i.
+\end{align}
+The ratio $q_i$ compares a quarterly deficit with a point-in-time liquid buffer. It excludes debt maturities, new borrowing and intraperiod minimum cash. A capital-intensive firm can issue long-term debt to fund a productive project. A cash deficit alone cannot establish a binding financing constraint.
+
+Let $a_i$ be the largest disclosed customer share or zero if unavailable. Writing $\mathbf{1}$ for an indicator, define funding pressure $F_i$, demand concentration $D_i$ and margin risk $M_i$ by
+\begin{align}
+ F_i &= \sum_{a\in\{0,0.10,0.25,1\}}\mathbf{1}(q_i>a),\\
+ D_i &= \begin{cases}
+  4,&a_i\ge 0.25,\\
+  1+\mathbf{1}(v_i\ge 1/3)+\mathbf{1}(v_i\ge0.75),&a_i<0.25,
+ \end{cases}\\
+ M_i &= \sum_{b\in\{-0.50,0,0.10,0.30\}}\mathbf{1}(h_i<b).
+\end{align}
+Undisclosed concentration falls back to business mix. This can favor firms with limited customer reporting. A business line bundles workloads unrelated to AI, while other divisions may embed AI products. Using the whole firm for the four specialists is a coarse industry dependence assumption. Margins and funding pressure can respond to the same shock, so the inputs are not independent.
+
+Let $\mathbf w=(w_F,w_D,w_M)$ have nonnegative entries summing to one. Define
+\begin{equation}
+  Z_i(\mathbf w)=25(w_F F_i+w_D D_i+w_M M_i).
+  \label{eq:score}
+\end{equation}
+The baseline gives 40\% to immediate funding pressure, 35\% to dependence on customers or markets and 25\% to earnings. We use larger $D$, then larger $M$, then alphabetical order to resolve ties for display. These priorities are economic judgments. The scale from zero to 100 is a weighted combination of grades, not a percentage probability.
+
+\begin{table*}[!t]
+\centering\caption{Baseline risk order, one-quarter collection stress and pooled sensitivity to 855 specifications}
+\label{tab:rank}
+\setlength{\tabcolsep}{6.8pt}
+\begin{tabular}{@{}rlrrrrrrrrrr@{}}\toprule
+Rank & Company & Margin & $G_i$ & $G_i(0.10)$ & $F/D/M$ & $Z_i$ & Mean rank & Range & Top three & Strict first & Split first\\\midrule
+1 & CoreWeave &5.7\%&$-7.466$&$-7.832$&4/4/2&87.50&1.98&1--4&790&351&371.83\\
+2 & Cerebras &$-106.3$\%&$-0.839$&$-0.860$&2/4/4&80.00&1.78&1--5&821&330&353.83\\
+3 & OpenAI$^{*}$ &$-109.0$\%&\na&\na&2/3/4&71.25&2.63&1--6&747&122&129.33\\
+4 & Oracle &33.6\%&$-24.418$&$-25.422$&3/2/0&47.50&5.19&3--7&90&0&0\\
+5 & Anthropic &$-3.3$\%&2.197&0.501&0/3/3&45.00&4.67&3--7&65&0&0\\
+6 & Amazon &13.9\%&$-34.837$&$-39.435$&3/1/1&45.00&5.44&2--8&52&0&0\\
+7 & NVIDIA &66.9\%&43.831&33.071&0/3/0&26.25&6.81&5--8&0&0&0\\
+8 & Alphabet &31.8\%&$-9.065$&$-12.136$&1/1/0&18.75&8.15&7--9&0&0&0\\
+9 & Microsoft &49.8\%&18.633&15.317&0/2/0&17.50&8.36&7--9&0&0&0\\\bottomrule
+\end{tabular}
+\tabnote{Cash figures in USD billions. The stress column delays receipts equal to 10\% of exposed sales without changing spending. The 855 weight and missing-data cases use unstressed cash flows. A strict first excludes ties. A split first divides one unit among tied leaders. $^{*}$OpenAI has a reported adjusted margin and an imputed baseline funding grade. Mean ranks and top-three counts use the specified tie rule.}
+\end{table*}
+
+\subsection{Interpretation by company}
+CoreWeave's \$7.466 billion gap was 178.4\% of its \$4.184 billion liquid balance. Current recourse and nonrecourse debt totaled \$10.572 billion. Operating income of \$207 million covered about $0.245$ times net interest expense of \$846 million \cite{cw}. This ratio is a companywide diagnostic independent of project-level covenants. CoreWeave subsequently reported progress funding its backlog \cite{cwd}.
+
+Cerebras's quarterly deficit was almost four times sales but only 11.39\% of liquid assets. Its OpenAI loan and two connected outside customers make delivery risk and customer concentration important even with that cushion. OpenAI lacks a comparable balance and cash-flow statement here. We impute $F=2$ only for the baseline and substitute a reported adjusted margin of $-109\%$ \cite{oa3}. At baseline weights its score ranges from 51.25 to 91.25 as $F$ moves from zero through four. It could rank first.
+
+Oracle had a \$24.418 billion quarterly gap. Its six-month operating cash of \$29.510 billion included \$11.867 billion in net advances with significant financing components \cite{or}. Holding other cash flows fixed, stripping out that timing effect moves the six-month remainder from $-29.814$ to $-41.681$ billion. The \$13.3 billion refundable balance could overlap those advances. Announced projects with OpenAI \cite{ostar} do not establish the identity of any payer.
+
+Anthropic's contract obligations coexist with positive post-investment cash. Amazon has a much larger immediate deficit but broader operations. The two firms tie at 45. NVIDIA's data-center dependence is offset in this screen by high margins and cash generation. Alphabet's cloud business represents less than one-third of sales. Microsoft's operating cash covers gross purchases even with material OpenAI exposure. Their rankings do not measure how much damage each firm could transmit through guarantees or reductions in capital spending.
+
+
+\section{Stress tests and ranking stability}
+\subsection{Delayed collections and the reporting window}
+We delay a fraction $d$ of the exposed sales base by one quarter, leaving all expenditure and other receipts unchanged. This is a timing shock with no default assumed. Define
+\begin{equation}
+ G_i(d)=G_i-dV_i,\qquad d_i^*=G_i/V_i\quad(G_i>0).
+\end{equation}
+The break-even delay $d_i^*$ is the share of exposed receipts that erases positive quarterly cash after purchases. It equals 12.96\% for Anthropic, 40.74\% for NVIDIA and 56.18\% for Microsoft. A 10\% delay leaves Anthropic with \$501 million. For OpenAI the illustrative delay is \$1 billion, but its ending cash remainder cannot be computed. Negative starting remainders already require resources beyond current operating cash if spending continues. A persistent order decline would also affect utilization, pricing and future expenditure.
+
+The reporting window can reverse even the sign of the result. Microsoft, Amazon and Alphabet jointly generated \$142.712 billion of operating cash and spent \$167.981 billion on property in the September quarter. The corresponding trailing twelve-month remainder was positive. We construct Microsoft's trailing flows by adding the September quarter to the preceding June fiscal year and subtracting the year-earlier quarter \cite{ms,msfy}. We use reported trailing columns for Alphabet and Amazon \cite{go,az}. The combined trailing result is
+\begin{equation}
+59.957+19.747-46.892=32.812\bn ,
+\end{equation}
+against $-25.269$ billion in the quarter. These firms do not share a treasury. The sum tests the effect of the time window, without assuming cash can be pooled among them.
+
+\subsection{A closed-form reversal and a capital raise}
+CoreWeave and Cerebras have grade vectors $(4,4,2)$ and $(2,4,4)$. From (\ref{eq:score}),
+\begin{equation}
+ Z_{\rm CW}-Z_{\rm CB}=50(w_F-w_M).
+ \label{eq:flip}
+\end{equation}
+They have identical demand grades, so the difference depends only on how much more weight funding receives than margin. When OpenAI has grade $f$ for funding, the score differences relative to the two firms are
+\begin{align}
+ Z_{\rm OA}-Z_{\rm CB}&=25\{(f-2)w_F-w_D\},\\
+ Z_{\rm OA}-Z_{\rm CW}&=25\{(f-4)w_F-w_D+2w_M\}.
+\end{align}
+With $f\le2$ and $w_D>0$, OpenAI cannot overtake Cerebras. CoreWeave and Cerebras each dominate several other companies in the componentwise order. In particular, CoreWeave weakly exceeds Oracle, Amazon, Alphabet, Microsoft and NVIDIA on every dimension, strictly on at least one. Cerebras similarly dominates Anthropic. With strictly positive weights the most exposed company must therefore be one of the top three in Table~\ref{tab:rank}, irrespective of grid resolution.
+
+The first two firms can also switch places without reweighting. A counterfactual addition to CoreWeave liquidity of $x$ reduces its deficit ratio to $7.466/(4.184+x)$. The threshold for leaving the highest grade is $x=3.282$ billion. Net offering proceeds of \$2.9604 billion alone fall short. Adding approximately \$650 million of other share-sale proceeds reduces the ratio to 95.8\%, dropping its score to 77.50 \cite{cwd,cwf2}. This exercise freezes intervening spending and all other balance changes. It does not reconstruct a December balance sheet.
+
+\begin{figure}[!t]
+\centering
+\input{simplex.tex}
+\caption{Highest pressure score across positive weights when OpenAI's funding grade is 2 or 4. Each triangle contains 171 weight triples. Vertices denote 100\% funding (F), demand (D) or margin (M) weight. Hollow markers show ties before applying the display rule.}
+\label{fig:tri}
+\end{figure}
+
+\subsection{Specification counts and tie sensitivity}
+We enumerate $w_j=n_j/20$ for positive integers $n_j$ summing to 20. There are $\binom{19}{2}=171$ triples. Crossing these with $f\in\{0,1,2,3,4\}$ yields 855 deterministic cases. Each case receives equal weight for enumeration only. The counts measure sensitivity to chosen assumptions, without a sampling model or prior probability. Figure~\ref{fig:tri} shows how a severe OpenAI funding grade changes the ranking.
+
+For case $s$, let $A_s$ be the set of firms attaining the maximum. A firm receives full credit only when uniquely first in a strict count. Its fractional first-place credit is
+\begin{equation}
+ N_i^{\rm split}=\sum_s\frac{\mathbf{1}(i\in A_s)}{|A_s|}.
+\end{equation}
+There are 803 unique maxima, 51 two-way ties and one three-way tie. The fixed display rule places Cerebras first in 378 cases, CoreWeave in 355 and OpenAI in 122. Fractional allocation reverses the first two to 353.83 and 371.83 respectively, with 129.33 for OpenAI. At the midpoint $f=2$ the pair has 81 strict wins apiece and nine ties. Counting each tied first as a full win for Cerebras alone creates an apparent advantage even under symmetric weights.
+
+The grid holds the thresholds fixed. Grade cutoffs create discontinuities. Holding all else fixed, a \$1 change near a threshold could move a score more than a large dollar change far away. The ranking should be read together with continuous deficits, liquid balances and break-even sensitivities.
+
+\section{Limitations and implications}
+\subsection{What the records can falsify}
+First, a claim that every dollar passing through a cloud platform was paid by that platform as an end user conflicts with the agency arrangements described in regulatory correspondence. Second, treating the full Cerebras service credit as a new cash deposit conflicts with its loan roll-forward. Third, treating all committed investment as already paid fails the distinction between an announcement and evidence of closing. By contrast, the claim that a particular fraction of an investor's capital returned through cloud bills is generally untestable with the observed margins alone.
+
+The public record supports genuine delivery and outside purchases but cannot establish how much demand would persist after subsidies expire. A useful test is renewal revenue from the same customer cohorts after credits run out. OpenAI announced a cloud-credit program of up to \$25 million in December \cite{awscredits}. Its announced ceiling implies neither redemption nor a specific change in willingness to pay. Future work could compare retention before and after expiry against otherwise similar cohorts, while accounting for adoption trends and selection into subsidies.
+
+\subsection{Data that would narrow the bounds}
+A stronger study would match parent identifiers to billed subsidiaries, link contracts to invoices and reconcile gross remittances to bank credits, refunds, platform charges and customer loan offsets. Unrestricted and restricted financing should be separated by date. Side letters, acceleration terms, cross-defaults and reimbursement agreements would indicate which party ultimately carries the loss. Anonymous major-customer disclosures can be made more informative by stating whether the named-investor group is included and whether sales through marketplaces are measured gross or net.
+
+The sample is selected for well-documented commercial relationships. It excludes much of the global AI supply chain, including many lenders, developers and resellers. No observed outside minimum establishes independent final demand. Changes in the parent perimeter can move transactions between classes. The risk screen ignores financing terms, credit-line access and asset recovery values. The cases do not estimate a default rate. The Enron comparison is a test of transaction economics and provides no finding of fraud at any of the nine companies.
+
+\section{Conclusion}
+The most defensible result is a set of distinct quantities. The named September peer sales subtotal is approximately \$10.07 billion. The selected 2026 financing ledger contains about \$104 billion of company-confirmed peer equity and loans. Anthropic's customer concentration implies at least about \$11.26 billion of outside quarterly sales under one-account-per-peer aggregation. None of these measures gives the share of a particular investor's money that returned to it. Cerebras supplies a rare direct link between capital advanced and service settlement, and that link is noncash.
+
+Risk comparisons are more stable at the group level than at the individual level. CoreWeave, Cerebras and OpenAI are the only possible leaders under the stated positive-weight family. The order depends on how a reader weighs liquidity and operating losses, how recently financing was measured and how missing information and ties are handled. Greater transparency about settlement and parent-level customer concentration would improve inference more than additional precision in the point scores.
+
+\section*{Reproducibility and disclosure}
+The \href{https://github.com/harsh-github007/ai-money-trail}{project repository} contains numerical inputs, filing identifiers, buyer records, the scripts for both calculations, the 855 cases, test fixtures and the editable manuscript. Monetary tables retain nominal units. Intermediate calculations use unrounded inputs where available. Source revisions after the cutoff are outside this version. The project used OpenAI Codex for literature retrieval, drafting, numerical implementation, checking and typesetting. The manuscript is an independent preprint in the IEEE conference format. It has not undergone IEEE peer review or acceptance.
+
+\IEEEtriggeratref{44}
+\input{references.tex}
+\end{document}

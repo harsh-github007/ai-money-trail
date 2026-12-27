@@ -1,0 +1,7 @@
+row_type,category,amount_usd_m
+component,outside_issuer_equity,39000
+component,peer_issuer_equity,103000
+component,peer_issuer_loan,1004.571
+component,peer_press_equity,30000
+subtotal,peer_issuer,104004.571
+subtotal,peer_including_press,134004.571

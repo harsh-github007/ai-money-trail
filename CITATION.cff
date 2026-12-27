@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the working paper and identify the dataset version used."
+type: generic
+title: "Who Pays for AI? Customer Demand, Capital Flows, and Financial Exposure Across Nine Firms"
+authors:
+  - name: "AI Money Trail Research Project"
+version: "1.0"
+date-released: "2026-12-27"
+repository-code: "https://github.com/harsh-github007/ai-money-trail"
+keywords:
+  - artificial intelligence
+  - financial networks
+  - partial identification
+  - vendor financing
+  - customer concentration

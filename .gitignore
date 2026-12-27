@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+*.xdv
+*.out
+*.aux
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+.venv/
+.env
+my-results/

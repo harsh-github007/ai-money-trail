@@ -1,0 +1,32 @@
+date,buyer,vendor_label,amount_gbp,group,url,transaction_id
+2026-07-01,Oak National Academy,Google ads,1722.43,Alphabet,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000013293814247
+2026-07-01,Oak National Academy,Google cloud,9356.42,Alphabet,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000013293814259
+2026-07-01,Oak National Academy,Anthropic,630.00,Anthropic,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000013293814261
+2026-07-01,Oak National Academy,Anthropic,630.00,Anthropic,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000013293814263
+2026-07-06,Oak National Academy,"GitHub, inc.",710.87,Microsoft,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000011741261678
+2026-07-11,Oak National Academy,Openai chatgpt subscr,2592.72,OpenAI,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000011759874888
+2026-07-22,Oak National Academy,Google ads,2000.00,Alphabet,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000011812633086
+2026-07-23,Oak National Academy,Anthropic,1260.00,Anthropic,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000011819190576
+2026-07-24,Oak National Academy,Anthropic claude,3727.92,Anthropic,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000011827411264
+2026-07-25,Oak National Academy,Microsoft advertising,1254.78,Microsoft,https://www.gov.uk/csv-preview/6a8ee8b85a0c25165ae4657d/DfE_and_executive_agency_spend_over__500_by_ePCS_July_2026.csv,000011827411260
+2026-08-01,Oak National Academy,Google ads,804.95,Alphabet,https://www.gov.uk/csv-preview/6ab3ce22734e2435f202ef20/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_August_2026.csv,11854678840
+2026-08-01,Oak National Academy,Google cloud,9019.08,Alphabet,https://www.gov.uk/csv-preview/6ab3ce22734e2435f202ef20/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_August_2026.csv,11854678844
+2026-08-06,Oak National Academy,"GitHub, inc.",1726.68,Microsoft,https://www.gov.uk/csv-preview/6ab3ce22734e2435f202ef20/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_August_2026.csv,13317603273
+2026-08-11,Oak National Academy,Openai chatgpt,2678.11,OpenAI,https://www.gov.uk/csv-preview/6ab3ce22734e2435f202ef20/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_August_2026.csv,13337891297
+2026-08-22,Oak National Academy,Google ads,2000.00,Alphabet,https://www.gov.uk/csv-preview/6ab3ce22734e2435f202ef20/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_August_2026.csv,11882146086
+2026-08-24,Oak National Academy,Anthropic,3991.13,Anthropic,https://www.gov.uk/csv-preview/6ab3ce22734e2435f202ef20/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_August_2026.csv,11890485722
+2026-09-01,Oak National Academy,Google ads,798.54,Alphabet,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,11929750996
+2026-09-01,Oak National Academy,Google cloud,7402.02,Alphabet,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,11929751004
+2026-09-06,Oak National Academy,Google ads,2000.00,Alphabet,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,13391844053
+2026-09-06,Oak National Academy,"GitHub, inc.",1597.81,Microsoft,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,13391844063
+2026-09-10,Oak National Academy,Google ads,2000.00,Alphabet,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,13415340777
+2026-09-11,Oak National Academy,Openai chatgpt,2824.52,OpenAI,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,13424019731
+2026-09-13,Oak National Academy,Microsoft advertising,1800.32,Microsoft,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,13424019727
+2026-09-15,Oak National Academy,Google ads,2000.00,Alphabet,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,13439233821
+2026-09-20,Oak National Academy,Google ads,2000.00,Alphabet,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,11951934826
+2026-09-24,Oak National Academy,Anthropic claude team,4166.52,Anthropic,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,11980485524
+2026-09-25,Oak National Academy,Microsoft advertising,1451.06,Microsoft,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,11989446022
+2026-09-26,Oak National Academy,Google ads,2000.00,Alphabet,https://www.gov.uk/csv-preview/6ad7646213c9ff4fd08ed5fa/Department_for_Education_and_executive_agency_spend_over__500_by_ePCS_September_2026.csv,11989446024
+2026-08-17,National Highways,MICROSOFT LIMITED,737310.00,Microsoft,https://www.gov.uk/csv-preview/6b03ef6a7851d12bf3b2464e/dft-spending-over-25000-august-2026.csv,1101068
+2026-08-30,National Highways,ORACLE CORPORATION UK LTD,2522235.48,Oracle,https://www.gov.uk/csv-preview/6b03ef6a7851d12bf3b2464e/dft-spending-over-25000-august-2026.csv,1104919
+2026-09-15,Department for Work and Pensions,AMAZON WEB SERVICES EMEA SARL,2408239.00,Amazon,https://www.gov.uk/csv-preview/6ae34e81a5c2f99e3a7b832f/dwp-spending-over-_25000-september-2026.csv,1042318268

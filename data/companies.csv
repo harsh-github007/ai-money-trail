@@ -1,0 +1,10 @@
+company,quarter_end,revenue_usd_m,operating_income_usd_m,operating_cash_usd_m,property_purchases_usd_m,cash_equivalents_usd_m,marketable_securities_usd_m,exposed_revenue_usd_m,exposed_business,observed_buyer_pct,adjusted_margin_pct,source_keys,measurement_note
+Alphabet,2026-09-30,127577,40576,42290,51355,56334,208764,30709,Google Cloud,,,go gq,Quarterly operating cash and purchases from release
+Amazon,2026-09-30,201944,28076,42422,77259,55783,58443,45984,AWS,,,az,Gross purchases before property sale proceeds and incentives
+Anthropic,2026-09-30,16956,-567,2640,443,95562,36283,16956,Whole company,,,ant anth,Nine months less first half for cash and purchases
+Cerebras,2026-09-30,210.809,-224.149,-341.406,497.186,3074.752,4286.026,210.809,Whole company,38,,cb cbh,Nine months less first half for cash and purchases. MBZUAI share rounded
+CoreWeave,2026-09-30,3661,207,1975,9441,4122,62,3661,Whole company,30,,cw cwpr,Purchases include capitalized internal software. Customer B unnamed
+Microsoft,2026-09-30,92279,45915,58000,39367,20281,44228,33165,Azure,,,ms,Fiscal first quarter. OpenAI commercial revenue includes sharing
+NVIDIA,2026-10-25,115844,77520,48253,4422,29089,68642,107600,Data Center,14,,nvpr nvextra,Reported rounded business line. Purchases include intangibles. Securities include marketable debt and equity
+OpenAI,2026-09-30,10000,,,,,,10000,Whole company,,-109,friar oa3,Press estimate of sales and adjusted operating margin. No comparable filing for funding
+Oracle,2026-11-30,22089,7430,6407,30825,33884,854,10037,Cloud infrastructure,,,or ors,Fiscal second quarter. Cash purchases use gross capital expenditures

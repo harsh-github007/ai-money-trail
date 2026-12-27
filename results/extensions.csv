@@ -1,0 +1,28 @@
+result,value,unit
+adjusted_ocf_1999-09-30,-380.000000,USDm
+adjusted_ocf_2000-09-30,-375.000000,USDm
+simple_annual_prepay_rate,4.889780,percent
+income_before_revision,2680.000000,USDm
+income_after_revision,2067.000000,USDm
+revision_share,22.873134,percent
+aws_two_outside_customers,254.100000,USDm
+oracle_after_purchases,-29814.000000,USDm
+oracle_without_advance,-41681.000000,USDm
+oracle_advance_share,40.213487,percent
+oracle_refundable,13300.000000,USDm
+nvidia_guarantees,118000.000000,USDm
+anthropic_minimums,278500.000000,USDm
+coreweave_current_debt,10572.000000,USDm
+coreweave_coverage,0.244681,x
+microsoft_trailing,59957.000000,USDm
+three_cloud_trailing,32812.000000,USDm
+three_cloud_quarter,-25269.000000,USDm
+delay_to_zero_Microsoft,56.182723,percent
+delay_to_zero_Anthropic,12.957065,percent
+delay_to_zero_NVIDIA,40.735130,percent
+peer_rounded_lower,10022.350000,USDm
+outside_cerebras_lower,92.755960,USDm
+peer_rounded_upper,10122.450000,USDm
+outside_cerebras_upper,96.972140,USDm
+hypothetical_overlap_low,0.000000,example units
+hypothetical_overlap_high,60.000000,example units

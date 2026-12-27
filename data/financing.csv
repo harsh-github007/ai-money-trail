@@ -1,0 +1,21 @@
+deal_id,period,from_group,to_group,instrument,amount_usd_m,evidence,source_keys,note
+nvidia_cw,2026-01,NVIDIA,CoreWeave,equity,2000,issuer,cw,Private placement
+openai_cb,2026-01,OpenAI,Cerebras,loan,1004.571,issuer,cb,Secured principal at inception. Service credits reduce later balance
+amazon_oa1,2026-Q1,Amazon,OpenAI,equity,15000,issuer,az,Series C first tranche
+amazon_oa2,2026-Q2,Amazon,OpenAI,equity,13700,issuer,az,Series C second tranche
+amazon_oa3,2026-Q3,Amazon,OpenAI,equity,21300,issuer,az,Series C final tranche
+amazon_ant_g,2026-Q2,Amazon,Anthropic,equity,5000,issuer,az ant,Series G
+amazon_ant_h,2026-Q2,Amazon,Anthropic,equity,5000,issuer,az ant,Series H
+alphabet_ant_g,2026-Q2,Alphabet,Anthropic,equity,10000,issuer,ant,Google Series G-2
+alphabet_ant_h,2026-Q2,Alphabet,Anthropic,equity,10000,issuer,ant,Google Series H
+jane_cw1,2026-04-15,Jane Street,CoreWeave,equity,1000,issuer,janest,Private placement
+softbank_oa,2026-10-01,SoftBank,OpenAI,equity,30000,issuer,sb,Three installments completed by October 1
+nvidia_oa,2026,NVIDIA,OpenAI,equity,30000,press,npaid oa,Completion reported by The Information. Issuer announced commitment
+alphabet_ant_n,2026-11-20,Alphabet,Anthropic,equity,10000,issuer,ant anti,Google placement at IPO
+nvidia_ant_n,2026-11-20,NVIDIA,Anthropic,equity,10000,issuer,ant anti,Placement at IPO
+ms_ant_n,2026-11-20,Microsoft,Anthropic,equity,1000,issuer,ant anti,Placement at IPO
+amd_ant_n,2026-11-20,AMD,Anthropic,equity,2500,issuer,ant anti,Placement at IPO
+broadcom_ant_n,2026-11-20,Broadcom,Anthropic,equity,1000,issuer,ant anti,Placement at IPO
+micron_ant_n,2026-11-20,Micron,Anthropic,equity,1000,issuer,ant anti,Placement at IPO
+tsmc_ant_n,2026-11-20,TSMC Partners,Anthropic,equity,500,issuer,ant anti,Placement at IPO
+jane_cw2,2026-12-09,Jane Street,CoreWeave,equity,3000,issuer,cwd cwf2,Gross offering with warrants through underwriters. Net proceeds used separately for liquidity sensitivity
