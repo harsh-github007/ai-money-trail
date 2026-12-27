@@ -1,0 +1,48 @@
+\thispagestyle{empty}
+\begingroup
+\color{ink}\raggedright\parindent=0pt
+\newcommand{\guidehead}[1]{\par\vspace{11pt}{\fontsize{15}{18}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\shopcoin}[2]{\fill[teal] (#1,#2) circle (9pt);\node[white] at (#1,#2) {\small\bfseries S};}
+\newcommand{\ticketcoin}[2]{\fill[rust] (#1,#2) circle (9pt);\node[white] at (#1,#2) {\small\bfseries T};}
+{\small\bfseries\color{teal} WHO PAYS FOR AI? \hfill HARSH RAJ \enspace / \enspace RESEARCH CONTRIBUTOR\par}
+\vspace{3pt}{\color{teal}\hrule height 1.1pt}\vspace{11pt}
+{\fontsize{26}{29}\selectfont\bfseries The school fair puzzle\par}
+\vspace{5pt}
+\fontsize{12}{15}\selectfont
+You run a game booth. A computer shop puts in \textbf{\$6} to help you start. Kids spend \textbf{\$9} on tickets. You mix the money in a jar. Now you pay the same shop \textbf{\$8} to rent its computers.\par
+\guidehead{How much of the shop's own \$6 came back?}
+The shop gives you a receipt for \$8. Here are two ways you could have paid that very same bill. Each circle stands for one dollar.\par
+\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt]
+\shopcoin{8}{72}\node[anchor=west] at (19,72) {\small Shop money};
+\ticketcoin{130}{72}\node[anchor=west] at (141,72) {\small Ticket money};
+\draw[mist] (0,56)--(450,56);
+\node[anchor=west] at (0,37) {\bfseries Way A};
+\node[anchor=west] at (0,10) {\bfseries Way B};
+\foreach \i in {0,...,7}{\ticketcoin{76+24*\i}{37}}
+\foreach \i in {0,...,5}{\shopcoin{76+24*\i}{10}}
+\foreach \i in {6,7}{\ticketcoin{76+24*\i}{10}}
+\node[anchor=west] at (270,37) {\$0 from the shop, \$8 from tickets};
+\node[anchor=west] at (270,10) {\$6 from the shop, \$2 from tickets};
+\end{tikzpicture}
+\end{center}
+\textbf{Both ways leave \$7 in the jar.} Any amount from \$0 to \$6 of the shop's money could have gone back. The receipt tells us how much the shop got. It cannot tell us which dollars you used.\par
+\guidehead{Where does AI fit in?}
+A computer company can invest in an AI team and then rent it computers. Kids buying tickets are like customers outside our group of nine companies. We asked three questions.\par
+\vspace{5pt}
+\textbf{Who bought something?} From July through September 2026, Microsoft and Cerebras counted about \$10.07 billion in sales linked to OpenAI. We cannot tell how much investor money came back across all nine companies.\par
+\vspace{4pt}
+\textbf{Who helped fund a business?} We found about \$104 billion in loans and investments between the nine through December 9, 2026. A loan and a ticket sale belong on different lists.\par
+\vspace{4pt}
+\textbf{Did new cash arrive?} OpenAI lent money to Cerebras. Later, some computer work paid down that loan. Imagine owing a friend \$5 and washing their bike to settle up. You owe \$5 less, and your wallet stays the same.\par
+\guidehead{Why did we look at Enron?}
+Enron was an energy company. In one deal, parts of its contracts canceled each other out. Enron got \$249.5 million and promised \$255.6 million back six months later. That worked like borrowing. Two companies doing business both ways is no proof of cheating.\par
+\guidehead{Who might feel a slowdown most?}
+We tried 855 ways to score how firms might cope with fewer orders or late payments. Only \textbf{CoreWeave, Cerebras and OpenAI} ever took the top spot. A high score tells us where to look more closely. It cannot tell us who will fail.\par
+\vfill
+{\color{teal}\hrule height .7pt}\vspace{5pt}
+{\small\textbf{Try it.} What if rent were \$12? You only have \$9 from tickets, so at least \$3 would have to come from the shop.\par
+\vspace{4pt}
+\href{https://github.com/harsh-github007/ai-money-trail}{github.com/harsh-github007/ai-money-trail}\hfill AI Money Trail Research Project \enspace / \enspace 27 Dec 2026\par}
+\endgroup
